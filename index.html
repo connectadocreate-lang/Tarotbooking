@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spiritual Girl 888 - Premium Tarot Readings</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      min-height: 100%;
+      background: #ffffff;
+    }
+
+    /* Region Selection Modal */
+    .region-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .region-modal-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .region-modal {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+      padding: 60px 50px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+      border: 3px solid #d4af37;
+      animation: modalSlideIn 0.6s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .region-modal h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      color: #1a1a1a;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .region-modal p {
+      font-size: 16px;
+      color: #555555;
+      margin-bottom: 40px;
+    }
+
+    .region-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .region-btn {
+      padding: 20px 40px;
+      font-size: 18px;
+      font-weight: 600;
+      border: 3px solid #d4af37;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Lato', sans-serif;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .region-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, #f4d775 0%, #d4af37 100%);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 50%, #1a1a1a 100%);
+      padding: 25px 20px;
+      border-bottom: 5px solid #d4af37;
+      width: 100%;
+      box-shadow: 0 6px 30px rgba(212, 175, 55, 0.4), inset 0 -2px 10px rgba(212, 175, 55, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 9000;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+      animation: headerShine 3s infinite;
+    }
+
+    @keyframes headerShine {
+      0% {
+        left: -100%;
+      }
+      50%, 100% {
+        left: 100%;
+      }
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .header-logo {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .header-logo:hover {
+      transform: scale(1.02);
+    }
+
+    .header h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #d4af37;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 0;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.4), 2px 2px 8px rgba(0, 0, 0, 0.8);
+      animation: titleGlow 2s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes titleGlow {
+      0% {
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.4), 2px 2px 8px rgba(0, 0, 0, 0.8);
+      }
+      100% {
+        text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.6), 2px 2px 8px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(212, 175, 55, 0.15);
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Lato', sans-serif;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+      border-color: #f4d775;
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      font-size: 24px;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-toggle:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    @media (max-width: 968px) {
+      .mobile-menu-toggle {
+        display: block;
+      }
+
+      .header-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .header-nav.active {
+        display: flex;
+      }
+
+      .nav-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    /* About Section */
+    .about-section {
+      background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+      padding: 80px 20px;
+      text-align: center;
+      border-top: 2px solid #d4af37;
+      border-bottom: 2px solid #d4af37;
+      width: 100%;
+    }
+
+    .about-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .about-section h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 38px;
+      color: #1a1a1a;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .about-content {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #333333;
+      margin-bottom: 30px;
+    }
+
+    .about-content strong {
+      color: #d4af37;
+      font-weight: 700;
+    }
+
+    .spiritual-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      color: #d4af37;
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    /* Service Category */
+    .service-category {
+      margin-bottom: 80px;
+    }
+
+    .category-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .category-title {
+      font-family: 'Cinzel', serif;
+      font-size: 36px;
+      color: #1a1a1a;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 15px;
+    }
+
+    .category-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    /* Service Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 35px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 2px solid #e5e5e5;
+      border-radius: 20px;
+      padding: 35px;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #d4af37, #f4d775, #d4af37);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+
+    .service-card:hover::before {
+      transform: translateX(0);
+    }
+
+    .service-card:hover {
+      border-color: #d4af37;
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.25);
+      transform: translateY(-8px);
+    }
+
+    .service-title {
+      font-family: 'Cinzel', serif;
+      font-size: 24px;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .service-duration {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      margin: 20px 0;
+    }
+
+    .service-features ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .service-features li {
+      padding: 8px 0;
+      color: #555555;
+      font-size: 15px;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .service-features li::before {
+      content: '✨';
+      position: absolute;
+      left: 0;
+      color: #d4af37;
+    }
+
+    .bonus-badge {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-block;
+      margin: 16px 0;
+      border: 2px solid #d4af37;
+    }
+
+    .pricing-section {
+      margin-top: 25px;
+      padding-top: 25px;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 14px;
+      background: #f8f8f8;
+      border-radius: 10px;
+    }
+
+    .price-label {
+      font-size: 15px;
+      color: #333333;
+      font-weight: 600;
+    }
+
+    .price-amount {
+      font-size: 22px;
+      color: #d4af37;
+      font-weight: 700;
+    }
+
+    .whatsapp-book-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-book-btn:hover {
+      background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+    }
+
+    .disclaimer-note {
+      background: #fff9e6;
+      border-left: 4px solid #d4af37;
+      padding: 16px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #666666;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+      padding: 60px 20px 30px;
+      color: #ffffff;
+      border-top: 4px solid #d4af37;
+      width: 100%;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .footer-whatsapp-cta {
+      margin-bottom: 40px;
+    }
+
+    .footer-whatsapp-cta h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 26px;
+      color: #d4af37;
+      margin-bottom: 20px;
+    }
+
+    .footer-whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #ffffff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .footer-whatsapp-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+    }
+
+    .footer-contact {
+      margin: 30px 0;
+      font-size: 16px;
+      color: #cccccc;
+    }
+
+    .footer-contact a {
+      color: #d4af37;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer-contact a:hover {
+      color: #f4d775;
+    }
+
+    .footer-region-switch {
+      margin: 30px 0;
+    }
+
+    .region-switch-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .region-switch-btn {
+      padding: 14px 30px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .region-switch-btn:hover {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      transform: translateY(-2px);
+    }
+
+
+
+    .footer-disclaimer {
+      background: rgba(212, 175, 55, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 30px 0;
+      font-size: 13px;
+      color: #cccccc;
+      line-height: 1.7;
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 30px 0;
+    }
+
+    .footer-copyright {
+      color: #cccccc;
+      font-size: 14px;
+    }
+
+    /* AI Help Button */
+    .help-float-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      padding: 18px 32px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+      z-index: 9999;
+      border: 2px solid #d4af37;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-float-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.7);
+    }
+
+    /* Scroll to Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+      color: #d4af37;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      z-index: 9999;
+      border: 3px solid #d4af37;
+      transition: all 0.3s ease;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    .scroll-top-btn.visible {
+      display: flex;
+      opacity: 1;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+    }
+
+    /* AI Chat Window */
+    .ai-chat-box {
+      position: fixed;
+      bottom: 110px;
+      left: 30px;
+      width: 400px;
+      max-width: calc(100% - 60px);
+      height: 560px;
+      background: #ffffff;
+      border: 3px solid #d4af37;
+      border-radius: 20px;
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.3);
+      display: none;
+      flex-direction: column;
+      z-index: 9998;
+      overflow: hidden;
+    }
+
+    .ai-chat-box.active {
+      display: flex;
+    }
+
+    .ai-chat-header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+      padding: 20px;
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #d4af37;
+    }
+
+    .ai-chat-close {
+      background: none;
+      border: none;
+      color: #d4af37;
+      font-size: 30px;
+      cursor: pointer;
+      padding: 0;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .ai-chat-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #f8f8f8;
+    }
+
+    .ai-chat-msg {
+      padding: 14px 18px;
+      border-radius: 16px;
+      max-width: 85%;
+      word-wrap: break-word;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .ai-chat-msg.user {
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      align-self: flex-end;
+      margin-left: auto;
+      border: 2px solid #d4af37;
+      font-weight: 500;
+    }
+
+    .ai-chat-msg.assistant {
+      background: #ffffff;
+      color: #1a1a1a;
+      align-self: flex-start;
+      border: 2px solid #e5e5e5;
+    }
+
+    .ai-typing {
+      display: none;
+      padding: 14px 18px;
+      background: #ffffff;
+      color: #666666;
+      border-radius: 16px;
+      max-width: 85%;
+      align-self: flex-start;
+      border: 2px solid #e5e5e5;
+      font-style: italic;
+    }
+
+    .ai-typing.active {
+      display: block;
+    }
+
+    .ai-chat-input-area {
+      padding: 16px;
+      background: #ffffff;
+      border-top: 2px solid #e5e5e5;
+      display: flex;
+      gap: 12px;
+    }
+
+    .ai-chat-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: #f8f8f8;
+      border: 2px solid #e5e5e5;
+      border-radius: 25px;
+      color: #1a1a1a;
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    .ai-chat-input:focus {
+      outline: none;
+      border-color: #d4af37;
+      background: #ffffff;
+    }
+
+    .ai-chat-send {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #d4af37 0%, #f4d775 100%);
+      color: #1a1a1a;
+      border: 2px solid #d4af37;
+      border-radius: 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .ai-chat-send:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 26px;
+        letter-spacing: 2px;
+      }
+
+      .header {
+        padding: 20px 15px;
+      }
+
+      .header-content {
+        gap: 10px;
+      }
+
+      .region-modal {
+        padding: 40px 25px;
+      }
+
+      .region-modal h2 {
+        font-size: 24px;
+      }
+
+      .region-btn {
+        padding: 16px 30px;
+        font-size: 16px;
+      }
+
+      .about-section {
+        padding: 60px 20px;
+      }
+
+      .about-section h2 {
+        font-size: 28px;
+      }
+
+      .about-content {
+        font-size: 16px;
+      }
+
+      .spiritual-tagline {
+        font-size: 17px;
+      }
+
+      .category-title {
+        font-size: 26px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .service-card {
+        padding: 28px;
+      }
+
+      .service-title {
+        font-size: 22px;
+      }
+
+      .help-float-btn {
+        left: 15px;
+        bottom: 20px;
+        padding: 14px 20px;
+        font-size: 14px;
+      }
+
+      .scroll-top-btn {
+        right: 15px;
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+
+      .ai-chat-box {
+        left: 15px;
+        bottom: 85px;
+        width: calc(100% - 30px);
+        height: 500px;
+      }
+
+      .footer {
+        padding: 50px 20px 25px;
+      }
+
+      .footer-whatsapp-cta h3 {
+        font-size: 22px;
+      }
+
+      .footer-whatsapp-btn {
+        padding: 14px 32px;
+        font-size: 16px;
+      }
+
+
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 20px;
+        letter-spacing: 1px;
+      }
+
+      .region-modal h2 {
+        font-size: 22px;
+      }
+
+      .about-section h2 {
+        font-size: 24px;
+      }
+
+      .category-title {
+        font-size: 24px;
+      }
+
+      .service-title {
+        font-size: 20px;
+      }
+
+      .help-float-btn {
+        padding: 12px 20px;
+        font-size: 13px;
+      }
+
+      .scroll-top-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="page-wrapper"><!-- Region Selection Modal -->
+   <div class="region-modal-overlay" id="regionModal">
+    <div class="region-modal">
+     <h2>Welcome to Spiritual Girl 888</h2>
+     <p>Please select your region to view appropriate pricing</p>
+     <div class="region-buttons"><button class="region-btn" data-region="india"> 🇮🇳 I am from India </button> <button class="region-btn" data-region="international"> 🌍 I am Outside India </button>
+     </div>
+    </div>
+   </div><!-- Header -->
+   <header class="header" id="mainHeader">
+    <div class="header-content">
+     <div class="header-logo" id="headerLogo">
+      <h1 id="siteTitle">SPIRITUAL GIRL 888</h1>
+     </div><button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle navigation menu">☰</button>
+     <nav class="header-nav" id="headerNav" role="navigation"><button class="nav-btn" data-section="aboutSection">About</button> <button class="nav-btn" data-section="marriageSection">Marriage</button> <button class="nav-btn" data-section="relationshipSection">Relationship</button> <button class="nav-btn" data-section="careerSection">Career</button> <button class="nav-btn" data-section="healthSection">Health</button>
+     </nav>
+    </div>
+   </header><!-- About Section -->
+   <section class="about-section" id="aboutSection">
+    <div class="about-container">
+     <h2 id="aboutHeading">About Us</h2>
+     <div class="about-content">
+      <p>Led by <strong>Julius Ceasareen Ayaj</strong>, an experienced tarot reader with over <strong>3 years of dedicated practice</strong> and a trusted community of over <strong>6 million individuals</strong>, Spiritual Girl 888 is your sanctuary for profound spiritual growth and self-discovery.</p>
+     </div>
+     <div class="spiritual-tagline" id="spiritualTagline">
+      "Guiding you beyond the seen into the truth your soul already knows."
+     </div>
+    </div>
+   </section><!-- Main Content -->
+   <main class="main-container"><!-- Marriage Readings -->
+    <section class="service-category" id="marriageSection">
+     <div class="category-header">
+      <h2 class="category-title">💍 Marriage Readings</h2>
+     </div>
+     <div class="services-grid" id="marriageGrid"></div>
+    </section><!-- Relationship Readings -->
+    <section class="service-category" id="relationshipSection">
+     <div class="category-header">
+      <h2 class="category-title">❤️ Relationship Readings</h2>
+     </div>
+     <div class="services-grid" id="relationshipGrid"></div>
+    </section><!-- Career Readings -->
+    <section class="service-category" id="careerSection">
+     <div class="category-header">
+      <h2 class="category-title">💼 Career Readings</h2>
+     </div>
+     <div class="services-grid" id="careerGrid"></div>
+    </section><!-- Health & Energy Readings -->
+    <section class="service-category" id="healthSection">
+     <div class="category-header">
+      <h2 class="category-title">🌿 Health &amp; Energy Guidance</h2>
+     </div>
+     <div class="services-grid" id="healthGrid"></div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="footer">
+    <div class="footer-content">
+     <div class="footer-whatsapp-cta">
+      <h3>Ready to Begin Your Spiritual Journey?</h3><a href="https://wa.me/919395857987?text=Hi%20Spiritual%20Girl%20888!%20I%20need%20spiritual%20guidance." target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn"> 📱 Connect on WhatsApp </a>
+     </div>
+     <div class="footer-contact">
+      <p><strong>Email:</strong> <a href="mailto:spritualgirl888off@gmail.com">spritualgirl888off@gmail.com</a></p>
+     </div>
+     <div class="footer-region-switch">
+      <p style="color: #d4af37; font-weight: 600; margin-bottom: 12px;">Change Price Region:</p>
+      <div class="region-switch-buttons"><button class="region-switch-btn" data-region="india">🇮🇳 India Prices</button> <button class="region-switch-btn" data-region="international">🌍 International Prices</button>
+      </div>
+     </div>
+     <div class="footer-disclaimer"><strong>Disclaimer:</strong> Tarot readings are for spiritual guidance and entertainment purposes only. They are not a substitute for professional medical, legal, or financial advice. All readings are subject to individual interpretation and free will. Results may vary based on personal circumstances and choices. For bookings and inquiries, please use WhatsApp.
+     </div>
+     <div class="footer-divider"></div>
+     <p class="footer-copyright" id="footerCopyright">© 2025 Spiritual Girl 888. All Rights Reserved.</p>
+    </div>
+   </footer><!-- AI Help Button --> <button class="help-float-btn" id="helpFloatBtn"> <span id="helpButtonText">Get Help</span> </button> <!-- Scroll to Top Button --> <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">↑</button> <!-- AI Chat Box -->
+   <div class="ai-chat-box" id="aiChatBox">
+    <div class="ai-chat-header"><span>AI Assistant</span> <button class="ai-chat-close" id="aiChatCloseBtn">×</button>
+    </div>
+    <div class="ai-chat-messages" id="aiChatMessages">
+     <div class="ai-chat-msg assistant">
+      Namaste! 🙏 Welcome to Spiritual Girl 888. I'm here to guide you through our services and help you find the perfect reading for your spiritual journey. How may I assist you today?
+     </div>
+    </div>
+    <div class="ai-typing" id="aiTyping">
+     AI is typing...
+    </div>
+    <div class="ai-chat-input-area"><input type="text" class="ai-chat-input" id="aiChatInputField" placeholder="Ask me anything..."> <button class="ai-chat-send" id="aiChatSendBtn">Send</button>
+    </div>
+   </div>
+  </div>
+  <script type="module">
+    const defaultConfig = {
+      site_title: "SPIRITUAL GIRL 888",
+      about_heading: "About Us",
+      spiritual_tagline: "Guiding you beyond the seen into the truth your soul already knows.",
+      footer_copyright: "© 2025 Spiritual Girl 888. All Rights Reserved.",
+      help_button_text: "Get Help",
+      background_color: "#ffffff",
+      gold_color: "#d4af37",
+      text_color: "#1a1a1a",
+      dark_bg_color: "#1a1a1a",
+      light_bg_color: "#f8f8f8",
+      font_family: "Lato",
+      font_size: 16
+    };
+
+    const whatsappNumber = "919395857987";
+    const pageLink = window.location.href;
+    let selectedRegion = null;
+
+    const servicesData = {
+      marriage: [
+        {
+          name: "Quick Marriage Timeline",
+          duration: "10 min",
+          priceIndia: { audio: 777 },
+          priceInternational: { audio: 12 },
+          features: [
+            "Clarity on marriage timing",
+            "Current energy around marriage",
+            "Reason for any delays",
+            "Quick divine guidance"
+          ],
+          category: "Marriage Readings"
+        },
+        {
+          name: "Standard Marriage Reading",
+          duration: "20 min",
+          priceIndia: { audio: 1200, call: 1500 },
+          priceInternational: { audio: 18, call: 22 },
+          features: [
+            "Future spouse personality insights",
+            "How you'll approach each other",
+            "Their career background",
+            "Marriage timeline prediction",
+            "Divine guidance for union"
+          ],
+          category: "Marriage Readings"
+        },
+        {
+          name: "Detailed Marriage Reading",
+          duration: "30 min",
+          priceIndia: { audio: 2000, call: 2500 },
+          priceInternational: { audio: 30, call: 35 },
+          features: [
+            "Deep personality analysis of spouse",
+            "Past-life connections revealed",
+            "Complete compatibility check",
+            "Remedies for obstacles",
+            "Pre-marriage phase clarity",
+            "Family dynamics insights"
+          ],
+          bonus: "🎁 BONUS: Love messages from future spouse + Mini numerology insight",
+          category: "Marriage Readings"
+        },
+        {
+          name: "Ultimate Marriage Blueprint",
+          duration: "1 Hour",
+          priceIndia: { audio: 3500, call: 4444 },
+          priceInternational: { audio: 50, call: 60 },
+          features: [
+            "Complete destiny path analysis",
+            "Soul-level connection depth",
+            "Family approval journey map",
+            "Deep spiritual bonding insights",
+            "All obstacles identified",
+            "Success roadmap with remedies",
+            "Divine blessings activation"
+          ],
+          bonus: "🎁 BONUS: Love messages from future spouse + Mini numerology insight",
+          category: "Marriage Readings"
+        }
+      ],
+      relationship: [
+        {
+          name: "Super-Fast Clarity Reading",
+          duration: "10 min",
+          priceIndia: { audio: 1111, call: 1400 },
+          priceInternational: { audio: 16, call: 20 },
+          features: [
+            "Perfect for crush or no-contact",
+            "Their current feelings",
+            "Immediate next steps",
+            "Quick clarity and guidance"
+          ],
+          category: "Relationship Readings"
+        },
+        {
+          name: "Standard Relationship Reading",
+          duration: "20 min",
+          priceIndia: { audio: 1600, call: 2000 },
+          priceInternational: { audio: 22, call: 28 },
+          features: [
+            "Their feelings and intentions",
+            "Actions in next 30 days",
+            "Commitment probability",
+            "Emotional blocks revealed",
+            "Divine guidance for connection"
+          ],
+          category: "Relationship Readings"
+        },
+        {
+          name: "Deep Love & Connection Reading",
+          duration: "30 min",
+          priceIndia: { audio: 2500, call: 2800 },
+          priceInternational: { audio: 35, call: 40 },
+          features: [
+            "Soulmate/Twin Flame clarity",
+            "Deep emotional blocks identified",
+            "Remedies for deeper connection",
+            "Future potential analysis",
+            "Spiritual insights and guidance",
+            "Heart-to-heart connection map"
+          ],
+          bonus: "🎁 BONUS: Love messages + Numerology compatibility",
+          category: "Relationship Readings"
+        },
+        {
+          name: "Ultimate Relationship Blueprint",
+          duration: "1 Hour",
+          priceIndia: { audio: 4444, call: 5500 },
+          priceInternational: { audio: 60, call: 75 },
+          features: [
+            "Complete compatibility analysis",
+            "All dimensions covered",
+            "Future outcome predictions",
+            "Shadow work guidance",
+            "Full transformation roadmap",
+            "Soul contract insights",
+            "Divine union activation"
+          ],
+          bonus: "🎁 BONUS: Complete love messages + Full numerology report",
+          category: "Relationship Readings"
+        }
+      ],
+      career: [
+        {
+          name: "Career Path Reading",
+          duration: "20-30 min",
+          priceIndia: { audio: 1500, call: 2200 },
+          priceInternational: { audio: 22, call: 32 },
+          features: [
+            "Career path insights and direction",
+            "Success timeline predictions",
+            "Upcoming opportunities revealed",
+            "Financial growth potential",
+            "Professional breakthrough timing",
+            "Spiritual remedies for success"
+          ],
+          category: "Career Readings"
+        }
+      ],
+      health: [
+        {
+          name: "Health & Energy Reading",
+          duration: "20-30 min",
+          priceIndia: { audio: 1400, call: 2000 },
+          priceInternational: { audio: 20, call: 28 },
+          features: [
+            "Emotional energy blocks identified",
+            "Spiritual energy assessment",
+            "Chakra alignment guidance",
+            "Healing direction and timeline",
+            "Protection practices revealed",
+            "Divine healing activation"
+          ],
+          disclaimer: "⚠️ This is spiritual guidance only and NOT a substitute for medical advice. Always consult healthcare professionals.",
+          category: "Health & Energy Guidance"
+        }
+      ]
+    };
+
+    function generateWhatsAppLink(serviceName, type, price, duration, category) {
+      const currency = selectedRegion === 'india' ? '₹' : '$';
+      const message = `Namaste! 🙏\n\nI want to book:\n\n📿 Service: ${serviceName} (${type})\n⏰ Duration: ${duration}\n💰 Price: ${currency}${price}\n📂 Category: ${category}\n🔗 Page: ${pageLink}`;
+      return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function createServiceCard(service) {
+      const card = document.createElement('div');
+      card.className = 'service-card';
+
+      const prices = selectedRegion === 'india' ? service.priceIndia : service.priceInternational;
+      const currency = selectedRegion === 'india' ? '₹' : '$';
+
+      let featuresHTML = '<div class="service-features"><ul>';
+      service.features.forEach(feature => {
+        featuresHTML += `<li>${feature}</li>`;
+      });
+      featuresHTML += '</ul></div>';
+
+      let pricingHTML = '<div class="pricing-section">';
+      
+      if (prices.audio) {
+        pricingHTML += `
+          <div class="price-row">
+            <span class="price-label">🎧 Audio Recording</span>
+            <span class="price-amount">${currency}${prices.audio}</span>
+          </div>
+          <a href="${generateWhatsAppLink(service.name, 'Audio', prices.audio, service.duration, service.category)}" 
+             target="_blank" rel="noopener noreferrer" class="whatsapp-book-btn">
+            📱 Book Audio on WhatsApp
+          </a>
+        `;
+      }
+
+      if (prices.call) {
+        pricingHTML += `
+          <div class="price-row">
+            <span class="price-label">📞 Phone Call</span>
+            <span class="price-amount">${currency}${prices.call}</span>
+          </div>
+          <a href="${generateWhatsAppLink(service.name, 'Phone Call', prices.call, service.duration, service.category)}" 
+             target="_blank" rel="noopener noreferrer" class="whatsapp-book-btn">
+            📱 Book Call on WhatsApp
+          </a>
+        `;
+      }
+
+      pricingHTML += '</div>';
+
+      card.innerHTML = `
+        <h3 class="service-title">${service.name}</h3>
+        <span class="service-duration">${service.duration}</span>
+        ${featuresHTML}
+        ${service.bonus ? `<div class="bonus-badge">${service.bonus}</div>` : ''}
+        ${pricingHTML}
+        ${service.disclaimer ? `<div class="disclaimer-note">${service.disclaimer}</div>` : ''}
+      `;
+
+      return card;
+    }
+
+    function renderAllServices() {
+      const marriageGrid = document.getElementById('marriageGrid');
+      const relationshipGrid = document.getElementById('relationshipGrid');
+      const careerGrid = document.getElementById('careerGrid');
+      const healthGrid = document.getElementById('healthGrid');
+
+      marriageGrid.innerHTML = '';
+      relationshipGrid.innerHTML = '';
+      careerGrid.innerHTML = '';
+      healthGrid.innerHTML = '';
+
+      servicesData.marriage.forEach(service => {
+        marriageGrid.appendChild(createServiceCard(service));
+      });
+
+      servicesData.relationship.forEach(service => {
+        relationshipGrid.appendChild(createServiceCard(service));
+      });
+
+      servicesData.career.forEach(service => {
+        careerGrid.appendChild(createServiceCard(service));
+      });
+
+      servicesData.health.forEach(service => {
+        healthGrid.appendChild(createServiceCard(service));
+      });
+    }
+
+    function setupRegionModal() {
+      const modal = document.getElementById('regionModal');
+      const regionBtns = document.querySelectorAll('.region-btn');
+
+      regionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedRegion = btn.dataset.region;
+          modal.classList.add('hidden');
+          renderAllServices();
+        });
+      });
+    }
+
+    function setupRegionSwitch() {
+      const switchBtns = document.querySelectorAll('.region-switch-btn');
+
+      switchBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newRegion = btn.dataset.region;
+          if (newRegion !== selectedRegion) {
+            selectedRegion = newRegion;
+            renderAllServices();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    function setupHeader() {
+      const headerLogo = document.getElementById('headerLogo');
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const headerNav = document.getElementById('headerNav');
+      const navButtons = document.querySelectorAll('.nav-btn');
+
+      headerLogo.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        headerNav.classList.remove('active');
+      });
+
+      mobileMenuToggle.addEventListener('click', () => {
+        headerNav.classList.toggle('active');
+      });
+
+      navButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sectionId = btn.dataset.section;
+          const section = document.getElementById(sectionId);
+          if (section) {
+            const headerHeight = document.getElementById('mainHeader').offsetHeight;
+            const sectionTop = section.offsetTop - headerHeight - 20;
+            window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+            headerNav.classList.remove('active');
+          }
+        });
+      });
+    }
+
+    function setupScrollToTop() {
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      });
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    let aiChatHistory = [];
+
+    async function sendAIMessage(userMessage) {
+      const messagesContainer = document.getElementById('aiChatMessages');
+      const typingIndicator = document.getElementById('aiTyping');
+
+      const userMsgDiv = document.createElement('div');
+      userMsgDiv.className = 'ai-chat-msg user';
+      userMsgDiv.textContent = userMessage;
+      messagesContainer.appendChild(userMsgDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      aiChatHistory.push({ role: "user", content: userMessage });
+
+      typingIndicator.classList.add('active');
+
+      try {
+        const systemPrompt = {
+          role: "system",
+          content: "You are a helpful AI assistant for Spiritual Girl 888, a premium tarot reading service led by Julius Ceasareen Ayaj with 3+ years experience and 6 million+ community. Guide clients through services, recommend readings based on needs, explain pricing (India ₹ / International $), and help with booking via WhatsApp. Be warm, spiritual, professional, and concise. Use emojis appropriately."
+        };
+
+        const response = await fetch('https://api.bytez.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer d87dbb1942183b1c52c6c2c5dcae7269'
+          },
+          body: JSON.stringify({
+            model: 'google/gemini-2.0-flash-exp',
+            messages: [systemPrompt, ...aiChatHistory],
+            max_tokens: 600
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('API request failed');
+        }
+
+        const data = await response.json();
+        const aiResponse = data.choices[0].message.content;
+
+        aiChatHistory.push({ role: "assistant", content: aiResponse });
+
+        typingIndicator.classList.remove('active');
+
+        const aiMsgDiv = document.createElement('div');
+        aiMsgDiv.className = 'ai-chat-msg assistant';
+        aiMsgDiv.textContent = aiResponse;
+        messagesContainer.appendChild(aiMsgDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+      } catch (error) {
+        typingIndicator.classList.remove('active');
+
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'ai-chat-msg assistant';
+        errorDiv.textContent = "I apologize for the inconvenience. Please reach out directly on WhatsApp at +91 93958 57987 for immediate spiritual guidance! 🙏✨";
+        messagesContainer.appendChild(errorDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }
+    }
+
+    function setupAIChat() {
+      const helpBtn = document.getElementById('helpFloatBtn');
+      const chatBox = document.getElementById('aiChatBox');
+      const closeBtn = document.getElementById('aiChatCloseBtn');
+      const inputField = document.getElementById('aiChatInputField');
+      const sendBtn = document.getElementById('aiChatSendBtn');
+
+      helpBtn.addEventListener('click', () => {
+        chatBox.classList.add('active');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        chatBox.classList.remove('active');
+      });
+
+      sendBtn.addEventListener('click', () => {
+        const message = inputField.value.trim();
+        if (message) {
+          sendAIMessage(message);
+          inputField.value = '';
+        }
+      });
+
+      inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          const message = inputField.value.trim();
+          if (message) {
+            sendAIMessage(message);
+            inputField.value = '';
+          }
+        }
+      });
+    }
+
+    async function onConfigChange(config) {
+      const baseFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${baseFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const goldColor = config.gold_color || defaultConfig.gold_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+
+      document.querySelector('.page-wrapper').style.background = bgColor;
+      document.body.style.color = textColor;
+
+      document.getElementById('siteTitle').textContent = config.site_title || defaultConfig.site_title;
+      document.getElementById('aboutHeading').textContent = config.about_heading || defaultConfig.about_heading;
+      document.getElementById('spiritualTagline').textContent = config.spiritual_tagline || defaultConfig.spiritual_tagline;
+      document.getElementById('footerCopyright').textContent = config.footer_copyright || defaultConfig.footer_copyright;
+      document.getElementById('helpButtonText').textContent = config.help_button_text || defaultConfig.help_button_text;
+
+      document.querySelector('.about-section h2').style.fontSize = `${baseSize * 2.375}px`;
+      document.querySelectorAll('.category-title').forEach(el => {
+        el.style.fontSize = `${baseSize * 2.25}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      await window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.gold_color || defaultConfig.gold_color,
+              set: (value) => {
+                config.gold_color = value;
+                window.elementSdk.setConfig({ gold_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.dark_bg_color || defaultConfig.dark_bg_color,
+              set: (value) => {
+                config.dark_bg_color = value;
+                window.elementSdk.setConfig({ dark_bg_color: value });
+              }
+            },
+            {
+              get: () => config.light_bg_color || defaultConfig.light_bg_color,
+              set: (value) => {
+                config.light_bg_color = value;
+                window.elementSdk.setConfig({ light_bg_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_title", config.site_title || defaultConfig.site_title],
+          ["about_heading", config.about_heading || defaultConfig.about_heading],
+          ["spiritual_tagline", config.spiritual_tagline || defaultConfig.spiritual_tagline],
+          ["footer_copyright", config.footer_copyright || defaultConfig.footer_copyright],
+          ["help_button_text", config.help_button_text || defaultConfig.help_button_text]
+        ])
+      });
+    }
+
+    setupRegionModal();
+    setupRegionSwitch();
+    setupHeader();
+    setupScrollToTop();
+    setupAIChat();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a3a7317f6fdb6de',t:'MTc2NDAwMzQ5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
